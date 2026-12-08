@@ -39,12 +39,18 @@ npm run seed:productos   # opcional: productos de ejemplo
 npm run dev              # http://localhost:3000
 ```
 
-**2. Crear el primer usuario** (con el backend corriendo):
+**2. Crear el primer usuario**
 
-```bash
-curl -X POST http://localhost:3000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"nombre":"Dueño Demo","username":"dueno","email":"dueno@demo.com","password":"Demo12345","rol":"dueño"}'
+La base empieza vacía. Con el backend corriendo, envía una petición `POST` a `http://localhost:3000/api/auth/register` (con Postman, curl o la herramienta que prefieras) con este JSON:
+
+```json
+{
+  "nombre": "Dueño Demo",
+  "username": "dueno",
+  "email": "dueno@demo.com",
+  "password": "Demo12345",
+  "rol": "dueño"
+}
 ```
 
 **3. Frontend**
