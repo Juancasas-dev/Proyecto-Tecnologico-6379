@@ -23,7 +23,7 @@ cd backend
 npm install
 ```
 
-Crea `backend/.env` (puedes copiar `.env.example`):
+Crea el archivo `.env` dentro de la carpeta `backend/` con este contenido:
 
 ```env
 MONGO_URI=mongodb://localhost:27017/sivweb
@@ -35,7 +35,7 @@ EMAIL_PASS=contraseña-de-aplicacion
 `EMAIL_USER` y `EMAIL_PASS` solo sirven para recuperar contraseña por correo; sin ellos lo demás funciona.
 
 ```bash
-npm run seed:productos   # opcional: productos de ejemplo
+npm run seed:productos   # opcional: categorías y productos de ejemplo
 npm run dev              # http://localhost:3000
 ```
 
