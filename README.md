@@ -11,3 +11,43 @@ Aplicación fullstack desarrollada con:
 - Backend: Node.js + TypeScript
 - Frontend: React + Tailwind
 - Base de datos: MongoDB
+
+## Cómo ejecutarlo
+
+Necesitas Node.js 20 o superior y una base MongoDB (local o un cluster gratuito de MongoDB Atlas).
+
+1. Backend
+
+bash
+cd backend
+npm install
+
+Crea backend/.env (puedes copiar .env.example):
+
+env
+MONGO_URI=mongodb://localhost:27017/sivweb
+JWT_SECRET=un-texto-largo-y-secreto
+EMAIL_USER=tu-correo@gmail.com
+EMAIL_PASS=contraseña-de-aplicacion
+
+EMAIL_USER y EMAIL_PASS solo sirven para recuperar contraseña por correo; sin ellos lo demás funciona.
+
+bash
+npm run seed:productos   # opcional: productos de ejemplo
+npm run dev              # http://localhost:3000
+
+2. Crear el primer usuario (con el backend corriendo):
+
+bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Dueño Demo","username":"dueno","email":"dueno@demo.com","password":"Demo12345","rol":"dueño"}'
+
+3. Frontend
+
+bash
+cd frontend
+npm install
+npm run dev              # http://localhost:5173
+
+Inicia sesión con dueno / Demo12345.
